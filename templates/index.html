@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>{{user}}</h1>
+    {% if is_login %}
+    <a href="create">Create</a>
+    <form action="/login" method="post">
+        <input type="email" name="email" placeholder="email">
+        <input type="password" name="password" placeholder="password">
+        <input type="submit" value="submit">
+    </form>
+    {% else %}
+    <a href="/login">Login</a>
+    <form action="/create" method="post">
+        <input type="text" placeholder="name" name="username">
+        <input type="email" name="email" placeholder="email">
+        <input type="password" name="password" placeholder="password">
+        <input type="submit" value="submit">
+    </form>
+    {% endif %}
+</body>
+</html>
